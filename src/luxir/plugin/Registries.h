@@ -11,6 +11,7 @@
 #include "luxir/query/QueryRegistry.h"
 #include "luxir/search/SearchOpRegistry.h"
 #include "luxir/server/HttpRouteRegistry.h"
+#include "luxir/value/PluginValueFunction.h"
 
 namespace luxir {
 
@@ -31,6 +32,8 @@ struct Registries {
   MergePolicyRegistry& mergePolicies;
   // Per-segment overlay kinds, selected per collection (SchemaDef.segment_overlays).
   SegmentOverlayRegistry& segmentOverlays;
+  // Value functions (value expressions: sorts, facets, rescoring).
+  PluginValueFunctionRegistry& valueFunctions;
 
   static Registries global();
   // Freezes every registry.
